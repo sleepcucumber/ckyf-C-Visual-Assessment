@@ -2,13 +2,13 @@
 
 namespace abyss {
 //Warrior
-Warrior::Warrior(std::string id, std::string name, int hp, int atk,int armor) : Unit(std::string id, std::string name, int hp, int atk),armor_(armor)                              
+Warrior::Warrior(std::string id, std::string name, int hp, int atk,int armor) : Unit(id, name, hp, atk),armor_(armor)                              
 {
     Announce();}
 Warrior::~Warrior() = default;
 bool Warrior::IsHero() const {return true;}
 void Warrior::OnTurn(BattleContext& ctx) {} //这又是做什么的？不知道
-int Warrior::TakeDamaged(int damage)
+int Warrior::TakeDamage(int damage)
 {
     int hurt = damage - armor_ > 0? damage-armor_ : 0;
     hurt = std::min(hurt,hp_);
@@ -16,12 +16,12 @@ int Warrior::TakeDamaged(int damage)
     return hurt;
 }
 //Shield
-Sheild::Sheild(std::string id, std::string name, int hp, int atk,int armor) : Unit(std::string id, std::string name, int hp, int atk),armor_(armor)
+Shield::Shield(std::string id, std::string name, int hp, int atk,int armor) : Unit(id,name, hp,atk),armor_(armor)
 {Announce();}
-Sheild::~Sheild() = default;
-bool Sheild::IsHero() const{return true;}
-void Sheild::OnTurn(BattleContext& ctx) {}
-int Sheild::TakeDamaged(int damage)
+Shield::~Shield() = default;
+bool Shield::IsHero() const{return true;}
+void Shield::OnTurn(BattleContext& ctx) {}
+int Shield::TakeDamage(int damage)
 {
     int hurt = damage - armor_ > 0? damage-armor_ : 0;
     hurt = std::min(hurt,hp_);
@@ -29,23 +29,24 @@ int Sheild::TakeDamaged(int damage)
     return hurt;
 }
 //Cleric
-Cleric::Cleric(std::string id, std::string name, int hp, int atk,int armor) : Unit(std::string id, std::string name, int hp, int atk),armor_(armor)
+Cleric::Cleric(std::string id, std::string name, int hp, int atk,int armor) : Unit(id, name, hp, atk),armor_(armor)
 {Announce();}
 Cleric::~Cleric() = default;
 bool Cleric::IsHero() const{return true;}
 void Cleric::OnTurn(BattleContext& ctx) {}
-int Cleric::TakeDamaged(int damage)
+int Cleric::TakeDamage(int damage)
 {
+    
     int hurt = damage - armor_ > 0? damage-armor_ : 0;
     hurt = std::min(hurt,hp_);
     hp_ -= hurt;
     return hurt;
 }
-int Recover(std::unique_ptr<Unit> hero)
+void Cleric::Recover(Unit* hero)
 {
+    //多一步“寻找伤势最重的队友”的步骤
     int r = 15;
-    hero->HEAL(r);
-    return r;
+    hero->Heal(r);
 }
 //用法：传入目标单位的智能指针.
 

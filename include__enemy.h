@@ -22,8 +22,8 @@ Class Mage : public Unit{
     ~Mage() override;
     bool IsHero() const override;
     void Onturn (BattleContext& ctx) override;
-    void Summon(std::shared_ptr<int> enm_cnt);
-    int Recover(std::unique_ptr<Unit> enm);
+    void Summon(BattleContext& ctx);
+    void Recover(Unit* enm);
 }
 //骨甲卫士（第二关，带物理抗性，重写takedamage）
 Class Sage : public Unit{
