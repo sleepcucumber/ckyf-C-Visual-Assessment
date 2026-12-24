@@ -22,8 +22,8 @@ class Sheild : public Unit{
     private:
     int armor_;
     public:
-    Warrior(std::string id, std::string name, int hp, int atk,int armor);
-    ~Warrior() override;
+    Sheild(std::string id, std::string name, int hp, int atk,int armor);
+    ~Shield() override;
     bool IsHero() const override;
     void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;//基于护甲的减伤
@@ -33,8 +33,8 @@ class Cleric : public Unit{
     private:
     int armor_;
     public:
-    Warrior(std::string id, std::string name, int hp, int atk,int armor);
-    ~Warrior() override;
+    Cleric(std::string id, std::string name, int hp, int atk,int armor);
+    ~Cleric() override;
     bool IsHero() const override;
     void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;//基于护甲的减伤
