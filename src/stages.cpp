@@ -2,13 +2,16 @@
 //
 // 每一关的敌人名单与数值见左侧任务简报的「关卡设计表」。
 // 你要自己设计一种数据结构，把三关的配置表达出来。
-
+#include<iostream>
+#include"unit.h"
+#include<vector>
 namespace abyss {
 
 // 在这里定义三关的配置
 typedef struct settle{
-
-
-    
+    std::vector<std::string> idlst;
+    std::vector<std::string> namelst;
+    std::vector<int> hplst;
+    std::vector<int> atklst;    
 } settle;
 }  // namespace abyss

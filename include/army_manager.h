@@ -5,7 +5,7 @@
 #include <memory>
 #include <string>
 #include <vector>
-
+#include "army_manager.h"
 #include "unit.h"
 
 namespace abyss {
@@ -16,11 +16,12 @@ class  UnitList{
     std::vector<std::shared_ptr<Unit>> enemylst_; //注意到spawnenemyunit需要共享指针，所以此处应做兼容
     int skelid_;
     public:
-    UnitList() ;
+    UnitList(settle stage) ;
     ~UnitList();
-    Unit* Addunit(); //搭配SpawnEnemy使用；实现SE内部应该调用Addmstr。Announce在怪物本身构造时调用，不单独SPAWN.
-    Unit* Popunit();
-
+    void Addskel(); //搭配SpawnEnemy使用；实现SE内部应该调用Addmstr。Announce在怪物本身构造时调用，不单独SPAWN.
+    void Popunit();
+    void DragonSoul();
+    std::vector<class Unit*> findalive();
 };
 
 }  // namespace abyss

@@ -9,19 +9,19 @@ class  UnitList{
     int skelid_;
     public:
     UnitList(settle stage) : skelid_(1){
-        //做到怪物初始化
+        
     }
     ~UnitList() =default;
     void Addskel() {
         //专门负责召唤骷髅
     } //搭配SpawnEnemy使用；实现SE内部应该调用Add。Announce在怪物本身构造时调用，不单独SPAWN.
-    void* Popunit(){
+    void Popunit(){
         //死亡时移除shared指针并析构
     }
-    void* DragonSoul(){
+    void DragonSoul(){
 
     }
-    std::vector<class Unit*> findalive(bool hero_side){
+    std::vector<class Unit*> findalive(){
         std::vector<class Unit*> output;
         for(auto x : lst_)
         { 

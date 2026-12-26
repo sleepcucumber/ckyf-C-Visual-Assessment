@@ -1,16 +1,23 @@
 #include "battle.h"
 #include "unit.h"
 #include "army_manager.h"
+#include "stages.h"
 namespace abyss {
 
 // 在这里实现三关的主循环
 //对BattleContext的子类进行定义 simple用于前两关，danger用于第三关
 class simple : public BattleContext{
-
+    UnitList mster_;
+    UnitList hero_;
     public:
+    simple(settle hero,settle mons) : mster_(mons) ,hero_(hero){
+
+    }
     ~simple() = default;
     void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk);
-    void SpawnEnemyUnit(std::shared_ptr<class Unit> unit);                
+    void SpawnEnemyUnit(std::shared_ptr<class Unit> unit);
+    std::vector<class Unit*> AliveOf(bool hero_side);
+    void Petrify(const std::string& unit_id, int turns);                
 };
 
 class danger : public BattleContext{
@@ -22,8 +29,6 @@ class danger : public BattleContext{
 
 int runstage1(void)    //0为lose,1为win
 {
-    simple fight;
-
 
 }
 int runstage2(void)
