@@ -10,6 +10,7 @@ namespace abyss {
 
 //哥布林/骷髅弓箭手（第一关）召唤骷髅（第二关）
 class EzEnemy : public Unit{
+    public:
     EzEnemy(std::string id, std::string name, int hp, int atk);   
     ~EzEnemy() override;
     bool IsHero() const override;
@@ -18,6 +19,7 @@ class EzEnemy : public Unit{
 
 //深渊法师（第二关，召唤，治疗）
 class Mage : public Unit{
+    public:
     Mage(std::string id, std::string name, int hp, int atk);
     ~Mage() override;
     bool IsHero() const override;
@@ -27,6 +29,7 @@ class Mage : public Unit{
 };
 //骨甲卫士（第二关，带物理抗性，重写takedamage）
 class Sage : public Unit{
+    public:
     Sage(std::string id, std::string name, int hp, int atk);
     ~Sage() override;
     bool IsHero() const override;

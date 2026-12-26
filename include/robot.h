@@ -11,7 +11,7 @@ class Warrior : public Unit{
     private:
     int armor_;
     public:
-    Warrior(std::string id, std::string name, int hp, int atk,int armor);
+    Warrior(std::string id, std::string name, int hp, int atk);
     ~Warrior() override;
     bool IsHero() const override;
     void OnTurn(BattleContext& ctx) override;
@@ -22,7 +22,7 @@ class Shield : public Unit{
     private:
     int armor_;
     public:
-    Shield(std::string id, std::string name, int hp, int atk,int armor);
+    Shield(std::string id, std::string name, int hp, int atk);
     ~Shield() override;
     bool IsHero() const override;
     void OnTurn(BattleContext& ctx) override;
@@ -33,12 +33,12 @@ class Cleric : public Unit{
     private:
     int armor_;
     public:
-    Cleric(std::string id, std::string name, int hp, int atk,int armor);
+    Cleric(std::string id, std::string name, int hp, int atk);
     ~Cleric() override;
     bool IsHero() const override;
     void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;//基于护甲的减伤
-    void Recover(Unit* hero);
+    void Recover(BattleContext& ctx);
 };
 
 }  // namespace abyss

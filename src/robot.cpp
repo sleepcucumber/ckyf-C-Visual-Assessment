@@ -1,13 +1,32 @@
 #include "robot.h"
+#include "report.h"
 //onturn内，每次发起攻击行动时记得调用地方的alive，若非，则调用Die进行播报
 namespace abyss {
 //Warrior
-Warrior::Warrior(std::string id, std::string name, int hp, int atk,int armor) : Unit(id, name, hp, atk),armor_(armor)                              
+Warrior::Warrior(std::string id, std::string name, int hp, int atk) : Unit(id, name, hp, atk),armor_(2)                              
 {
     Announce();}
 Warrior::~Warrior() = default;
 bool Warrior::IsHero() const {return true;}
-void Warrior::OnTurn(BattleContext& ctx) {} //这又是做什么的？不知道
+//注，aliveof括号里需要填是否为英雄阵营
+void Warrior::OnTurn(BattleContext& ctx) {
+    auto aim = ctx.AliveOf(true);
+    Unit* min = aim[0];
+    for(auto x : aim)
+    {
+        if(x->Hp() < min->Hp())
+        {min = x;}
+        if(x->Id() == "mage" || x->Id() == "soul")
+        {
+            min = x;
+            break;
+        }
+    }
+    auto dmg = min->TakeDamage(atk_);
+    Attack(this->id_,min->Id(),dmg);
+    if(min->Alive() == false)
+    Die(min->Id());
+} //负责回合内执行动作
 int Warrior::TakeDamage(int damage)
 {
     int hurt = damage - armor_ > 0? damage-armor_ : 0;
@@ -16,11 +35,28 @@ int Warrior::TakeDamage(int damage)
     return hurt;
 }
 //Shield
-Shield::Shield(std::string id, std::string name, int hp, int atk,int armor) : Unit(id,name, hp,atk),armor_(armor)
+Shield::Shield(std::string id, std::string name, int hp, int atk) : Unit(id,name, hp,atk),armor_(4)
 {Announce();}
 Shield::~Shield() = default;
 bool Shield::IsHero() const{return true;}
-void Shield::OnTurn(BattleContext& ctx) {}
+void Shield::OnTurn(BattleContext& ctx) {
+    auto aim = ctx.AliveOf(true);
+    Unit* min = aim[0];
+    for(auto x : aim)
+    {
+        if(x->Hp() < min->Hp())
+        {min = x;}
+        if(x->Id() == "mage" || x->Id() == "soul")
+        {
+            min = x;
+            break;
+        }
+    }
+    auto dmg = min->TakeDamage(atk_);
+    Attack(this->id_,min->Id(),dmg);
+    if(min->Alive() == false)
+    Die(min->Id());
+}
 int Shield::TakeDamage(int damage)
 {
     int hurt = damage - armor_ > 0? damage-armor_ : 0;
@@ -29,11 +65,14 @@ int Shield::TakeDamage(int damage)
     return hurt;
 }
 //Cleric
-Cleric::Cleric(std::string id, std::string name, int hp, int atk,int armor) : Unit(id, name, hp, atk),armor_(armor)
+Cleric::Cleric(std::string id, std::string name, int hp, int atk) : Unit(id, name, hp, atk),armor_(0)
 {Announce();}
 Cleric::~Cleric() = default;
 bool Cleric::IsHero() const{return true;}
-void Cleric::OnTurn(BattleContext& ctx) {}
+void Cleric::OnTurn(BattleContext& ctx) {
+    //后续记得补石化判定和相关决策
+    Recover(ctx);
+}
 int Cleric::TakeDamage(int damage)
 {
     
@@ -42,13 +81,21 @@ int Cleric::TakeDamage(int damage)
     hp_ -= hurt;
     return hurt;
 }
-void Cleric::Recover(Unit* hero)
+void Cleric::Recover(BattleContext& ctx)
 {
     //多一步“寻找伤势最重的队友”的步骤，在onturn里实现
+    auto aim = ctx.AliveOf(false);
+    Unit* min = aim[0];
+    for(auto x : aim)
+    {
+        if(x->Hp() < min->Hp())
+        min = x;
+    }
     int r = 15;
-    hero->Heal(r);
+    min->Heal(r);
 }
-//用法：传入目标单位的智能指针.
+//用法：传入目标单位的裸指针.
 
 }  // namespace abyss
 //12.24，我方英雄单位除onturn函数外均已做完。记得补onturn定义，当前为空函数。
+//12.26 几乎完工，但石化判定还没写
