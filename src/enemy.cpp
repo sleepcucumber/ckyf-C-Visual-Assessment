@@ -3,7 +3,7 @@
 namespace abyss {
 
 // 在这里实现所有敌人类型
-
+//我突然发现，我这么安排好像用不上ishero……
 //无机制普通小怪
     EzEnemy::EzEnemy(std::string id, std::string name, int hp, int atk) :Unit(id,name,hp,atk)
     {Announce();}

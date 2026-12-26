@@ -21,6 +21,8 @@ class  UnitList{
     void DragonSoul(){
 
     }
+    //死了自动析构，是不是不用这么麻烦调alive?
+    //算了，还是设计成没血时调用die，保留指针不析构，但不可被aliveof找到。攻击/治疗前均需调用alive。
     std::vector<class Unit*> findalive(){
         std::vector<class Unit*> output;
         for(auto x : lst_)

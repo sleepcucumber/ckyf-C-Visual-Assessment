@@ -1,5 +1,5 @@
 #include "robot.h"
-
+//onturn内，每次发起攻击行动时记得调用地方的alive，若非，则调用Die进行播报
 namespace abyss {
 //Warrior
 Warrior::Warrior(std::string id, std::string name, int hp, int atk,int armor) : Unit(id, name, hp, atk),armor_(armor)                              
@@ -44,7 +44,7 @@ int Cleric::TakeDamage(int damage)
 }
 void Cleric::Recover(Unit* hero)
 {
-    //多一步“寻找伤势最重的队友”的步骤
+    //多一步“寻找伤势最重的队友”的步骤，在onturn里实现
     int r = 15;
     hero->Heal(r);
 }
