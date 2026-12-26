@@ -3,6 +3,7 @@
 #define STAGES_H_
 
 #include "army_manager.h"
+#include "stages.cpp"
 
 namespace abyss {
 

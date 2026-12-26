@@ -9,14 +9,14 @@ namespace abyss {
     {Announce();}
     EzEnemy::~EzEnemy() =default;
     bool EzEnemy::IsHero() const {return false;};
-    void EzEnemy::Onturn (BattleContext& ctx) {};
+    void EzEnemy::OnTurn (BattleContext& ctx) {};
 
 //第二关深渊法师
     Mage::Mage(std::string id, std::string name, int hp, int atk) : Unit(id,name,hp,atk) 
     {Announce();}
-    ~Mage() =default;
+    Mage::~Mage() =default;
     bool Mage::IsHero() const {return false;}
-    void Mage::Onturn (BattleContext& ctx) {}
+    void Mage::OnTurn (BattleContext& ctx) {}
     void Mage::Summon(BattleContext& ctx){} //召唤等名册和battlecontext做好再补,但应修改形参，多一个用于检查当前场上的敌人数量的参数
     void Recover(Unit* enm)
     {

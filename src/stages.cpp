@@ -6,5 +6,9 @@
 namespace abyss {
 
 // 在这里定义三关的配置
+typedef struct settle{
 
+
+    
+} settle;
 }  // namespace abyss
