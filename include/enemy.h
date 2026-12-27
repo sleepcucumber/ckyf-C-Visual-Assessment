@@ -17,15 +17,17 @@ class EzEnemy : public Unit{
     void OnTurn (BattleContext& ctx) override;
 };
 
-//深渊法师（第二关，召唤，治疗）
+//深渊法师（第二关，召唤，治疗）(召唤骷髅id法师自己记)
 class Mage : public Unit{
+    int turn_;
+    int id_;
     public:
     Mage(std::string id, std::string name, int hp, int atk);
     ~Mage() override;
     bool IsHero() const override;
     void OnTurn (BattleContext& ctx) override;
     void Summon(BattleContext& ctx);
-    void Recover(Unit* enm);
+    void Recover(BattleContext& ctx);
 };
 //骨甲卫士（第二关，带物理抗性，重写takedamage）
 class Sage : public Unit{

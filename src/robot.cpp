@@ -83,7 +83,6 @@ int Cleric::TakeDamage(int damage)
 }
 void Cleric::Recover(BattleContext& ctx)
 {
-    //多一步“寻找伤势最重的队友”的步骤，在onturn里实现
     auto aim = ctx.AliveOf(false);
     Unit* min = aim[0];
     for(auto x : aim)

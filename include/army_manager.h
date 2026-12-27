@@ -13,13 +13,11 @@ namespace abyss {
 class  UnitList{ 
     private:
     std::vector<std::shared_ptr<Unit>> lst_; //注意到spawnenemyunit需要共享指针，所以此处应做兼容
-    int skelid_;
     public:
     UnitList(settle stage);
     ~UnitList();
-    void Addskel(); //搭配SpawnEnemy使用；实现SE内部应该调用Addmstr。Announce在怪物本身构造时调用，不单独SPAWN.
-    void Popunit();
     void DragonSoul();
+    void Addskel(const std::string& id,const std::string& name,int hp,int atk);
     std::vector<class Unit*> findalive();
 };
 

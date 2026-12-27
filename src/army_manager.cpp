@@ -5,7 +5,7 @@
 namespace abyss {
 
 
-    UnitList::UnitList(settle stage) : skelid_(1){
+    UnitList::UnitList(settle stage) {
         std::size_t s = (stage.idlst).size();
         std::shared_ptr<Unit> x;
         for(std::size_t i = 0;i<s;i++)
@@ -22,14 +22,14 @@ namespace abyss {
             {
                 x = std::make_shared<Cleric>(stage.idlst[i],stage.namelst[i],stage.hplst[i],stage.atklst[i]);
             }
-            // else if(stage.idlst[i] == "mage")
-            // {
-            //     x = std::make_shared<Mage>(stage.idlst[i],stage.namelst[i],stage.hplst[i],stage.atklst[i]);
-            // }
-            // else if(stage.idlst[i] == "sg1" || stage.idlst[i] == "sg2")
-            // {
-            //     x = std::make_shared<Sage>(stage.idlst[i],stage.namelst[i],stage.hplst[i],stage.atklst[i]);
-            // }
+            else if(stage.idlst[i] == "mage")
+            {
+                x = std::make_shared<Mage>(stage.idlst[i],stage.namelst[i],stage.hplst[i],stage.atklst[i]);
+            }
+            else if(stage.idlst[i] == "sg1" || stage.idlst[i] == "sg2")
+            {
+                x = std::make_shared<Sage>(stage.idlst[i],stage.namelst[i],stage.hplst[i],stage.atklst[i]);
+            }
             else
             {
                 x = std::make_shared<EzEnemy>(stage.idlst[i],stage.namelst[i],stage.hplst[i],stage.atklst[i]);
@@ -39,8 +39,9 @@ namespace abyss {
         }
     }
     UnitList::~UnitList() =default;
-    void UnitList::Addskel() {
-        //专门负责召唤骷髅,
+    void UnitList::Addskel(const std::string& id,const std::string& name,int hp,int atk) {
+        auto x = std::make_shared<EzEnemy>(id,name,hp,atk);
+        lst_.push_back(x);    
     } //搭配SpawnEnemy使用；实现SE内部应该调用Add。Announce在怪物本身构造时调用，不单独SPAWN.
 
     void DragonSoul(){
