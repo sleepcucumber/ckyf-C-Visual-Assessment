@@ -19,11 +19,11 @@ void RunAllStages()
     Msg("饿啊——");
     return ;
     }
-    // result = runstage3();
-    // if(result == 0) {
-    // Msg("（男人吸气）这不是外挂？");
-    // return ;
-    // }
+    result = runstage3();
+    if(result == 0) {
+    Msg("（男人吸气）这不是外挂？");
+    return ;
+    }
     Msg("Let's gooooo!");
     std::cout << "WIN" << '\n';
 }

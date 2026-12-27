@@ -5,8 +5,19 @@
 namespace abyss {
 
 // 在这里声明构造三关的函数
-class danger : public BattleContext{
-
+class danger : public BattleContext{    
+    UnitList mster_;
+    UnitList hero_;
+    int round_;
+    public:
+    danger(settle mons,settle hero);
+    ~danger();
+    void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) override;
+    void SpawnEnemyUnit(std::shared_ptr<class Unit> unit) override;
+    std::vector<class Unit*> AliveOf(bool hero_side) override;
+    void Petrify(const std::string& unit_id, int turns) override;   //每个英雄单独设一个石化变量（bool） 和石化函数。先调Alifof获得Unit* 数组  
+    bool gameover();
+    int startturn(simple stage); 
 };
 class simple : public BattleContext{
     UnitList mster_;

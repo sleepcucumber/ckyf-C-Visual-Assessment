@@ -3,14 +3,15 @@
 #define ROBOT_H_
 
 #include "unit.h"
-
+#include "stages.h"
 namespace abyss {
-
+//我没招了，我将用IsHero 返回该单位当前是否石化，来进行相关石化判定
 // 在这里声明你的三个我方单位类
 class Warrior : public Unit{
     private:
     int armor_;
     public:
+    int is_petrified_;
     Warrior(std::string id, std::string name, int hp, int atk);
     ~Warrior() override;
     bool IsHero() const override;
@@ -22,6 +23,7 @@ class Shield : public Unit{
     private:
     int armor_;
     public:
+    bool is_petrified_;
     Shield(std::string id, std::string name, int hp, int atk);
     ~Shield() override;
     bool IsHero() const override;
@@ -33,12 +35,14 @@ class Cleric : public Unit{
     private:
     int armor_;
     public:
+    bool is_petrified_;
     Cleric(std::string id, std::string name, int hp, int atk);
     ~Cleric() override;
     bool IsHero() const override;
     void OnTurn(BattleContext& ctx) override;
     int TakeDamage(int damage) override;//基于护甲的减伤
     void Recover(BattleContext& ctx);
+    bool Cleric::Purify(BattleContext& ctx);
 };
 
 }  // namespace abyss

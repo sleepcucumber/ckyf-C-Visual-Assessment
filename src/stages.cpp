@@ -128,9 +128,25 @@ int runstage2(void)
         }
     }
 }
-// int runstage3(void)
-// {
-
-// }
+int runstage3(void)
+{
+    settle hero{{"warrior","shield","cleric"},{"卡尔文","布莱恩","艾琳"},{150,180,130},{24,11,4}},
+    monster{{"dragon"},{"巨龙"},{360},{32}};
+    simple stage3(monster,hero);
+    StageMark(3,"屠龙勇者？");
+    Msg("战斗开始！");
+    while(true)//持续为真，让内部决定是否break
+    {
+        int result = stage3.startturn(stage3);
+        if(result == 1)
+        {
+            return 1;
+        }
+        else if(result == 2)
+        {
+            return 0;
+        }
+    }
+}
 //执行战斗的函数定义
 };  // namespace abyss
