@@ -51,14 +51,14 @@ namespace abyss {
     void Mage::Recover(BattleContext& ctx)
 {
     auto aim = ctx.AliveOf(false);
-    Unit* min = aim[0];
+    Unit* max = aim[0];
     for(auto x : aim)
     {
-        if(x->Hp() < min->Hp())
-        min = x;
+        if(x->MaxHp() - x->Hp() > max->MaxHp() - max->Hp())
+        max = x;
     }
     int r = 14;
-    min->Heal(r);
+    max->Heal(r);
 }
 
 //重甲

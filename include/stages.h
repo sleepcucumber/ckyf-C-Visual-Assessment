@@ -1,7 +1,7 @@
 // 三关配置的声明
 #ifndef STAGES_H_
 #define STAGES_H_
-
+#include "army_manager.h"
 namespace abyss {
 
 // 在这里声明构造三关的函数
@@ -23,12 +23,6 @@ class simple : public BattleContext{
     int startturn(simple stage);          
 };
 
-typedef struct settle{
-    std::vector<std::string> idlst;
-    std::vector<std::string> namelst;
-    std::vector<int> hplst;
-    std::vector<int> atklst;    
-} settle;
 
 int runstage1(void);    //0为lose,1为win
 int runstage2(void);

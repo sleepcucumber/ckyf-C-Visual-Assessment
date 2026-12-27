@@ -81,17 +81,17 @@ int Cleric::TakeDamage(int damage)
     hp_ -= hurt;
     return hurt;
 }
-void Cleric::Recover(BattleContext& ctx)
+void Cleric::Recover(BattleContext& ctx) //发现bug:血量最少不等于伤势最重，应用差值.同步修改法师
 {
     auto aim = ctx.AliveOf(false);
-    Unit* min = aim[0];
+    Unit* max = aim[0];
     for(auto x : aim)
     {
-        if(x->Hp() < min->Hp())
-        min = x;
+        if(x->MaxHp() - x->Hp() > max->MaxHp() - max->Hp())
+        max = x;
     }
     int r = 15;
-    min->Heal(r);
+    max->Heal(r);
 }
 //用法：传入目标单位的裸指针.
 

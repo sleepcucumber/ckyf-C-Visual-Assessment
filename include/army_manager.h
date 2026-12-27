@@ -6,10 +6,15 @@
 #include <string>
 #include <vector>
 #include "unit.h"
-#include "stages.h"
 namespace abyss {
-
-//负责管理当前场上某一阵营的信息，并存储该阵营对应的智能指针shared_ptr。skelid负责记录第二关深渊法师已经召唤了多少骷髅，以计算id
+//为了头文件包含兼容，把settle(配置)的生命和定义放在了管理类
+typedef struct settle{
+    std::vector<std::string> idlst;
+    std::vector<std::string> namelst;
+    std::vector<int> hplst;
+    std::vector<int> atklst;    
+} settle;
+//负责管理当前场上某一阵营的信息，并存储该阵营对应的智能指针shared_ptr。小骷髅id给法师自己算
 class  UnitList{ 
     private:
     std::vector<std::shared_ptr<Unit>> lst_; //注意到spawnenemyunit需要共享指针，所以此处应做兼容

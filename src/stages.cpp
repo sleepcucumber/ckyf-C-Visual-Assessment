@@ -61,6 +61,8 @@ namespace abyss {
         Msg("会赢吗");
         for(auto x : hero_.findalive())
         {
+            if(hero_.findalive().size() == 0) {return 2;} //保险，吸取mage的s指针的教训
+            if(x->Alive() == true)
             x->OnTurn(stage);
             if((mster_.findalive()).size() == 0)
             {return 1;}
@@ -72,11 +74,14 @@ namespace abyss {
                 s = x;
                 continue;
             }
+            if(mster_.findalive().size() == 0) {return 1;}
+            if(x->Alive() == true)
             x->OnTurn(stage);
             if((hero_.findalive()).size() == 0)
             {return 2;}
         }
-        s->OnTurn(stage);
+        if(s != nullptr)
+        s->OnTurn(stage);   //bug:第一关和法师死后没有s
         return 3;
     }                
 
