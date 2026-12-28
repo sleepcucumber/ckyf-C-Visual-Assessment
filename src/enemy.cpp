@@ -17,8 +17,6 @@ namespace abyss {
     Unit* min = aim[0];
     for(auto x : aim)
     {
-        if(x->Hp() < min->Hp())
-        min = x;
         if(x->Id() == "shield")
         {
             min = x;
@@ -74,8 +72,6 @@ namespace abyss {
     Unit* min = aim[0];
     for(auto x : aim)
     {
-        if(x->Hp() < min->Hp())
-        min = x;
         if(x->Id() == "shield")
         {
             min = x;
@@ -111,15 +107,12 @@ namespace abyss {
         Unit* min = aim[0];
         for(auto x : aim)
         {
-            if(x->Hp() < min->Hp())
-             min = x;
             if(x->Id() == "shield")
             {
                 min = x;
                 break;
             }
         }
-        auto dmg = min->TakeDamage(power_);
         int flag = 1; //作为是否攻击的标志。若找到alive的龙灵则不攻击
         auto team = ctx.AliveOf(true);
         for(auto x : team)
@@ -127,7 +120,10 @@ namespace abyss {
             if(x->Id() == "soul" && x->Alive() == true) {flag = 0;}
         }
         if(flag == 1)
-        Attack(id_,min->Id(),dmg);
+        {
+            auto dmg = min->TakeDamage(power_);
+            Attack(id_,min->Id(),dmg);
+        }
         if(min->Alive() == false)
         Die(min->Id());
         turn_++; //最后一步
@@ -191,6 +187,7 @@ void Soul::OnTurn(BattleContext& ctx)
     auto aim = ctx.AliveOf(false);
     for(auto x : aim)
     {
+        x->TakeDamage(20);
         Attack(id_,x->Id(),20);
         if(x->Alive() == false)
         Die(x->Id());

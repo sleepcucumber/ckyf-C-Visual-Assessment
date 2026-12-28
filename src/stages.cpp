@@ -79,6 +79,7 @@ void danger::cntcut()
 }
 int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
         round_++;
+        if(soul_ == true)
         for(auto x : hero_.findalive())
         {
             x->Heal(12);
