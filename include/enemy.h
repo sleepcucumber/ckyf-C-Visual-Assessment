@@ -20,7 +20,7 @@ class EzEnemy : public Unit{
 //深渊法师（第二关，召唤，治疗）(召唤骷髅id法师自己记)
 class Mage : public Unit{
     int turn_;
-    int id_;
+    int skelid_;
     public:
     Mage(std::string id, std::string name, int hp, int atk);
     ~Mage() override;

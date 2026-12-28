@@ -101,17 +101,17 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
                 auto k = std::make_shared<Soul>("soul","龙灵",90,28);
                 SpawnEnemyUnit(k);
             }
-            if(s.size() == 0)
-            {return 1;}
         }
+        if(mster_.findalive().size() == 0)
+            {return 1;}
         for(auto x : mster_.findalive())
         {
             if(mster_.findalive().size() == 0) {return 1;}
             if(x->Alive() == true)
             x->OnTurn(stage);
-            if((hero_.findalive()).size() == 0)
-            {return 2;}
         }  
+        if((hero_.findalive()).size() == 0)
+            {return 2;}
         cntcut();
         return 3;
     }
@@ -166,9 +166,8 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
             if(hero_.findalive().size() == 0) {return 2;} //保险，吸取mage的s指针的教训
             if(x->Alive() == true)
             x->OnTurn(stage);
-            if((mster_.findalive()).size() == 0)
-            {return 1;}
         }
+        if(mster_.findalive().size() == 0) return 1;
         for(auto x : mster_.findalive())
         {
             if(x->Id() == "mage")
@@ -179,15 +178,14 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
             if(mster_.findalive().size() == 0) {return 1;}
             if(x->Alive() == true)
             x->OnTurn(stage);
-            if((hero_.findalive()).size() == 0)
-            {return 2;}
         }
         if(s != nullptr)
-        s->OnTurn(stage);   //bug:第一关和法师死后没有s
+        s->OnTurn(stage);
+        if((hero_.findalive()).size() == 0)
+            {return 2;}   //bug:第一关和法师死后没有s
         return 3;
     }                
 
-//应该有一个检查动作检测是否有一方团灭，最好是一动一检。这里选择放在startturn里，放onturn不好停止战斗
 
 //切记，传参先传mst再传hero
 int runstage1(void)    //0为lose,1为win

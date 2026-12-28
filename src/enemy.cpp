@@ -30,12 +30,26 @@ namespace abyss {
     }
 
 //第二关深渊法师
-    Mage::Mage(std::string id, std::string name, int hp, int atk) : Unit(id,name,hp,atk) ,turn_(0),id_(1)
+    Mage::Mage(std::string id, std::string name, int hp, int atk) : Unit(id,name,hp,atk) ,turn_(0),skelid_(1)
     {Announce();}
     Mage::~Mage() =default;
     bool Mage::IsHero() const {return false;}
     //之前忘了考虑怪物上限和小骷髅id更改了。现在补
     void Mage::OnTurn (BattleContext& ctx) {
+        auto aim = ctx.AliveOf(false);
+        Unit* min = aim[0];
+        for(auto x : aim)
+        {
+            if(x->Id() == "shield")
+            {
+                min = x;
+                break;
+            }
+        }
+        auto dmg = min->TakeDamage(atk_);
+        Attack(this->id_,min->Id(),dmg);
+        if(min->Alive() == false)
+        Die(min->Id());
         turn_++;
         if(turn_%3 == 0)
         {
@@ -46,9 +60,9 @@ namespace abyss {
         this->Recover(ctx);
     }
     void Mage::Summon(BattleContext& ctx){
-        std::string id = "skel" + std::to_string(id_);
+        std::string id = "skel" + std::to_string(skelid_);
         ctx.SpawnEnemy(id,"召唤骷髅",35,11);
-        id_++;
+        skelid_++;
     }
     void Mage::Recover(BattleContext& ctx)
 {

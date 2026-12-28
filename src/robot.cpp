@@ -68,7 +68,7 @@ void Cleric::Recover(BattleContext& ctx) //发现bug:血量最少不等于伤势
     Unit* max = aim[0];
     for(auto x : aim)
     {
-        if(x->MaxHp() - x->Hp() > max->MaxHp() - max->Hp())
+        if(x->MaxHp() - x->Hp() > max->MaxHp() - max->Hp() && x != this)
         max = x;
     }
     int r = 15;
