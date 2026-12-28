@@ -21,11 +21,10 @@ class  UnitList{
     public:
     UnitList(settle stage);
     ~UnitList();
-    void DragonSoul();
+    void DragonSoul(std::shared_ptr<class Unit> unit);
     void Addskel(const std::string& id,const std::string& name,int hp,int atk);
     std::vector<class Unit*> findalive();
 };
 
 }  // namespace abyss
-
 #endif  // ARMY_MANAGER_H_

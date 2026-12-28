@@ -12,7 +12,115 @@ namespace abyss {
 
 // 在这里定义三关的配置
 // 在这里实现三关的主循环
-//对BattleContext的子类进行定义 simple用于前两关，danger用于第三关
+// 对BattleContext的子类进行定义 simple用于前两关，danger用于第三关
+// class danger : public BattleContext{    
+//     UnitList mster_;
+//     UnitList hero_;
+//     int round_;
+//     public:
+//     danger(settle mons,settle hero);
+//     ~danger();
+//     void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) override;
+//     void SpawnEnemyUnit(std::shared_ptr<class Unit> unit) override;
+//     std::vector<class Unit*> AliveOf(bool hero_side) override;
+//     void Petrify(const std::string& unit_id, int turns) override;  
+//     bool gameover();
+//     int startturn(simple stage); 
+// };
+
+danger::danger(settle mons,settle hero) : mster_(mons),hero_(hero),round_(0),soul_(false) {};
+danger::~danger() = default;
+void danger::SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) {
+        mster_.Addskel(id,name,hp,atk);
+    }
+void danger::SpawnEnemyUnit(std::shared_ptr<class Unit> unit) 
+    {
+        soul_ = true;
+        std::vector<class Unit*> lst1 = mster_.findalive();
+        auto d = lst1[0];
+        d->Heal(360);
+        mster_.DragonSoul(unit);
+    }
+std::vector<class Unit*> danger::AliveOf(bool hero_side)  {
+        std::vector<Unit*> output;
+        if(hero_side)
+        {
+            output = mster_.findalive();
+        } 
+        else 
+        {
+            output = hero_.findalive();
+        }
+        return output;
+    }
+void danger::Petrify(const std::string& unit_id, int turns) {
+        target_ = unit_id;
+        cnt_ = turns;
+    }
+bool danger::gameover() {
+        std::vector<class Unit*> lst1 = mster_.findalive();
+        std::vector<class Unit*> lst2 = hero_.findalive();
+        if(lst1.size() == 0 || lst2.size() == 0)
+        {
+            return true;
+        }
+        return false;
+    }
+void danger::cntcut()
+{
+    if(cnt_ != 0)
+    {
+        cnt_--;
+    }
+    else
+    {
+        target_ = "None";
+    }
+}
+int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
+        round_++;
+        std::string msg = "start round " + round_ +'!';
+        Msg(msg);
+        if(round_ == 10)
+        for(auto x : hero_.findalive())
+        {
+            x->Heal(12);
+        }
+        for(auto x : hero_.findalive())
+        {
+            if(hero_.findalive().size() == 0) {return 2;} //保险，吸取mage的s指针的教训
+            if(x->Alive() == true && !(x->Id() == target_ && cnt_ > 0))
+            {
+                if(x->Id() == "cleric" && target_ != "None")  
+                {
+                    Petrify("None" , 0);
+                }
+                else {x->OnTurn(stage);}              
+            }
+            auto s = mster_.findalive();
+            if(s.size() == 1 && s[0]->Id() == "dragon" && s[0]->Hp() <= 90 && soul_ == false)
+            {
+                auto k = std::make_shared<Soul>("soul","龙灵",90,28);
+                SpawnEnemyUnit(k);
+            }
+            if(s.size() == 0)
+            {return 1;}
+        }
+        for(auto x : mster_.findalive())
+        {
+            if(mster_.findalive().size() == 0) {return 1;}
+            if(x->Alive() == true)
+            x->OnTurn(stage);
+            if((hero_.findalive()).size() == 0)
+            {return 2;}
+        }  
+        cntcut();
+        return 3;
+    }
+//净化时，艾琳负责传入（"None",0）
+//我有一计：！直接检测到target不为none且轮到艾琳回合，我就不给她发onturn 了，直接净化不就好了
+
+
 //构造关卡时先输入monster再hero
 
     simple::simple(settle mons,settle hero) : mster_(mons) ,hero_(hero),round_(0){
@@ -45,7 +153,7 @@ namespace abyss {
     }
     bool simple::gameover() {
         std::vector<class Unit*> lst1 = mster_.findalive();
-        std::vector<class Unit*> lst2 = mster_.findalive();
+        std::vector<class Unit*> lst2 = hero_.findalive();
         if(lst1.size() == 0 || lst2.size() == 0)
         {
             return true;
@@ -58,7 +166,6 @@ namespace abyss {
         Unit* s = nullptr;
         Msg(msg);
         if(round_ == 10)
-        Msg("会赢吗");
         for(auto x : hero_.findalive())
         {
             if(hero_.findalive().size() == 0) {return 2;} //保险，吸取mage的s指针的教训
@@ -92,9 +199,8 @@ int runstage1(void)    //0为lose,1为win
 {
     settle hero{{"warrior","shield","cleric"},{"卡尔文","布莱恩","艾琳"},{150,180,130},{24,11,4}},
     monster{{"gob1","gob2","a1","a2","a3"},{"哥布林","哥布林","骷髅弓箭手","骷髅弓箭手","骷髅弓箭手"},{55,55,40,40,40},{16,16,12,12,12}};
-    simple stage1(monster,hero);
     StageMark(1,"区区哥布林……借过一下");
-    Msg("战斗开始！");
+    simple stage1(monster,hero);
     while(true)//持续为真，让内部决定是否break
     {
         int result = stage1.startturn(stage1);
@@ -112,9 +218,8 @@ int runstage2(void)
 {
     settle hero{{"warrior","shield","cleric"},{"卡尔文","布莱恩","艾琳"},{150,180,130},{24,11,4}},
     monster{{"mage","sg1","sg2"},{"深渊法师","重甲1","重甲2"},{130,75,75},{15,18,18}};
-    simple stage2(monster,hero);
     StageMark(2,"深渊法师？哒哒哒哒哒……");
-    Msg("战斗开始！");
+    simple stage2(monster,hero);
     while(true)//持续为真，让内部决定是否break
     {
         int result = stage2.startturn(stage2);
@@ -132,9 +237,8 @@ int runstage3(void)
 {
     settle hero{{"warrior","shield","cleric"},{"卡尔文","布莱恩","艾琳"},{150,180,130},{24,11,4}},
     monster{{"dragon"},{"巨龙"},{360},{32}};
-    simple stage3(monster,hero);
     StageMark(3,"屠龙勇者？");
-    Msg("战斗开始！");
+    danger stage3(monster,hero);
     while(true)//持续为真，让内部决定是否break
     {
         int result = stage3.startturn(stage3);

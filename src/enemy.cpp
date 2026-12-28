@@ -2,7 +2,6 @@
 #include "report.h"
 #include "stages.h"
 #include "army_manager.h"
-#include <cmath> //查了下四舍五入的资料，std::round采用中点远离零的舍入方式，返回的是double,参数也是double（有重载）
 #include <iterator> //可用std::size()求数组元素个数
 namespace abyss {
 
@@ -89,7 +88,7 @@ namespace abyss {
     Die(min->Id());
     }
     int Sage::TakeDamage(int damage) {
-    int actual = (int)std::round(damage*0.7);
+    int actual = (damage*70)/100;
     actual = std::min(actual, hp_);
     hp_ -= actual;
     return actual;
@@ -99,21 +98,42 @@ namespace abyss {
 // class Dragon : public Unit{
 //     int form_; //1冰霜，2烈焰，3岩石;构造时默认1
 //     int turn_; //记录回合数，默认为0
-//     float resist_;
+//     int resist_;
 //     int power_;
-    Dragon::Dragon(std::string id, std::string name, int hp, int atk) : Unit(id,name,hp,atk),form_(1),turn_(1),resist_(0.5),power_(22) {Announce();}
+    Dragon::Dragon(std::string id, std::string name, int hp, int atk) : Unit(id,name,hp,atk),form_(1),turn_(1),resist_(50),power_(22) {Announce();}
     Dragon::~Dragon() =default;
     bool Dragon::IsHero() const {return false;}
     void Dragon::OnTurn (BattleContext& ctx) {
-        if(turn_%4 == 0)
-        {
+        if(turn_%4 == 0){
             Change(ctx);
         }
-
+        auto aim = ctx.AliveOf(false);
+        Unit* min = aim[0];
+        for(auto x : aim)
+        {
+            if(x->Hp() < min->Hp())
+             min = x;
+            if(x->Id() == "shield")
+            {
+                min = x;
+                break;
+            }
+        }
+        auto dmg = min->TakeDamage(power_);
+        int flag = 1; //作为是否攻击的标志。若找到alive的龙灵则不攻击
+        auto team = ctx.AliveOf(true);
+        for(auto x : team)
+        {
+            if(x->Id() == "soul" && x->Alive() == true) {flag = 0;}
+        }
+        if(flag == 1)
+        Attack(id_,min->Id(),dmg);
+        if(min->Alive() == false)
+        Die(min->Id());
         turn_++; //最后一步
     }
     int Dragon::TakeDamage(int damage) {
-        int actual = (int)std::round(damage*resist_);
+        int actual = (damage*resist_)/100 ;
         actual = std::min(actual, hp_);
         hp_ -= actual;
         return actual;
@@ -125,21 +145,21 @@ namespace abyss {
             case 1:
             {
                 power_ = 48;
-                resist_ = 1.0;
+                resist_ = 100;
                 form_ ++;
                 break;
             }
             case 2:
             {
                 power_ = 32;
-                resist_ = 0.9;
+                resist_ = 90;
                 form_ ++;
                 break;
             }
             case 3:
             {
                 power_ = 22;
-                resist_ = 0.5;
+                resist_ = 50;
                 form_ = 1;
                 break;
             }
@@ -154,4 +174,32 @@ namespace abyss {
         ctx.Petrify(max->Id(),2);
     }
 //龙灵
+// class Soul : public Unit{
+//     public :
+//     Soul(std::string id, std::string name, int hp, int atk);//构造时应该触发一下巨龙的HEAL,类似recover，所以需要battlecontext
+//     ~Soul() override;
+//     bool IsHero() const override;
+//     void OnTurn (BattleContext& ctx) override;
+//     int TakeDamage(int damage) override;
+// };
+
+Soul::Soul(std::string id, std::string name, int hp, int atk) : Unit(id,name,hp,atk) {Announce();}
+Soul::~Soul() = default;
+bool Soul::IsHero() const {return false;}
+void Soul::OnTurn(BattleContext& ctx)
+{
+    auto aim = ctx.AliveOf(false);
+    for(auto x : aim)
+    {
+        Attack(id_,x->Id(),20);
+        if(x->Alive() == false)
+        Die(x->Id());
+    }
+}
+int Soul::TakeDamage(int damage) {
+    int actual = (damage*70)/100 ;
+    actual = std::min(actual, hp_);
+    hp_ -= actual;
+    return actual;
+}
 }  // namespace abyss

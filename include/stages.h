@@ -9,6 +9,9 @@ class danger : public BattleContext{
     UnitList mster_;
     UnitList hero_;
     int round_;
+    std::string target_;
+    int cnt_;
+    bool soul_; //是否召唤过龙灵
     public:
     danger(settle mons,settle hero);
     ~danger();
@@ -17,7 +20,8 @@ class danger : public BattleContext{
     std::vector<class Unit*> AliveOf(bool hero_side) override;
     void Petrify(const std::string& unit_id, int turns) override;   //每个英雄单独设一个石化变量（bool） 和石化函数。先调Alifof获得Unit* 数组  
     bool gameover();
-    int startturn(simple stage); 
+    void cntcut();
+    int startturn(danger stage); 
 };
 class simple : public BattleContext{
     UnitList mster_;
