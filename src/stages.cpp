@@ -79,9 +79,6 @@ void danger::cntcut()
 }
 int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
         round_++;
-        std::string msg = "start round " + round_ +'!';
-        Msg(msg);
-        if(round_ == 10)
         for(auto x : hero_.findalive())
         {
             x->Heal(12);
@@ -162,10 +159,7 @@ int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
     }
     int simple::startturn(simple stage){  //1表示赢，2表示输,3表示继续
         round_++;
-        std::string msg = "start round " + round_ +'!';
         Unit* s = nullptr;
-        Msg(msg);
-        if(round_ == 10)
         for(auto x : hero_.findalive())
         {
             if(hero_.findalive().size() == 0) {return 2;} //保险，吸取mage的s指针的教训
@@ -238,7 +232,7 @@ int runstage3(void)
     settle hero{{"warrior","shield","cleric"},{"卡尔文","布莱恩","艾琳"},{150,180,130},{24,11,4}},
     monster{{"dragon"},{"巨龙"},{360},{32}};
     StageMark(3,"屠龙勇者？");
-    danger stage3(monster,hero);
+    danger stage3(hero,monster);
     while(true)//持续为真，让内部决定是否break
     {
         int result = stage3.startturn(stage3);

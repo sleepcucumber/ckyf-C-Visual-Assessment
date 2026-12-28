@@ -1,8 +1,5 @@
 #include "battle.h"
-#include "unit.h"
-#include "army_manager.h"
 #include "stages.h"
-#include "report.h"
 namespace abyss {
 
 
