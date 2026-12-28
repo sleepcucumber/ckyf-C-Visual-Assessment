@@ -48,8 +48,8 @@ namespace abyss {
         this->Recover(ctx);
     }
     void Mage::Summon(BattleContext& ctx){
-        std::string id = "skel" + id_;
-        ctx.SpawnEnemy(id,"小骷髅",35,11);
+        std::string id = "skel" + std::to_string(id_);
+        ctx.SpawnEnemy(id,"召唤骷髅",35,11);
         id_++;
     }
     void Mage::Recover(BattleContext& ctx)

@@ -77,7 +77,7 @@ void danger::cntcut()
         target_ = "None";
     }
 }
-int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
+int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
         round_++;
         for(auto x : hero_.findalive())
         {
@@ -118,7 +118,7 @@ int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
 //我有一计：！直接检测到target不为none且轮到艾琳回合，我就不给她发onturn 了，直接净化不就好了
 
 
-//构造关卡时先输入monster再hero
+
 
     simple::simple(settle hero,settle mons) : hero_(hero),mster_(mons) ,round_(0){
 
@@ -157,7 +157,7 @@ int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
         }
         return false;
     }
-    int simple::startturn(simple stage){  //1表示赢，2表示输,3表示继续
+    int simple::startturn(simple& stage){  //1表示赢，2表示输,3表示继续
         round_++;
         Unit* s = nullptr;
         for(auto x : hero_.findalive())

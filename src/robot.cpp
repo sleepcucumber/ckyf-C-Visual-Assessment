@@ -13,16 +13,6 @@ bool Warrior::IsHero() const {return true;}
 void Warrior::OnTurn(BattleContext& ctx) {
     auto aim = ctx.AliveOf(true);
     Unit* min = aim[0];
-    for(auto x : aim)
-    {
-        if(x->Hp() < min->Hp())
-        {min = x;}
-        if(x->Id() == "mage" || x->Id() == "soul")
-        {
-            min = x;
-            break;
-        }
-    }
     auto dmg = min->TakeDamage(atk_);
     Attack(this->id_,min->Id(),dmg);
     if(min->Alive() == false)
@@ -43,16 +33,6 @@ bool Shield::IsHero() const{return true;}
 void Shield::OnTurn(BattleContext& ctx) {
     auto aim = ctx.AliveOf(true);
     Unit* min = aim[0];
-    for(auto x : aim)
-    {
-        if(x->Hp() < min->Hp())
-        {min = x;}
-        if(x->Id() == "mage" || x->Id() == "soul")
-        {
-            min = x;
-            break;
-        }
-    }
     auto dmg = min->TakeDamage(atk_);
     Attack(this->id_,min->Id(),dmg);
     if(min->Alive() == false)

@@ -21,7 +21,7 @@ class danger : public BattleContext{
     void Petrify(const std::string& unit_id, int turns) override;   //每个英雄单独设一个石化变量（bool） 和石化函数。先调Alifof获得Unit* 数组  
     bool gameover();
     void cntcut();
-    int startturn(danger stage); 
+    int startturn(danger& stage); 
 };
 class simple : public BattleContext{
     UnitList hero_;
@@ -35,7 +35,7 @@ class simple : public BattleContext{
     std::vector<class Unit*> AliveOf(bool hero_side) override;
     void Petrify(const std::string& unit_id, int turns) override;
     bool gameover();
-    int startturn(simple stage);          
+    int startturn(simple& stage);          
 };
 
 
