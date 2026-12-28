@@ -6,14 +6,14 @@ namespace abyss {
 
 // 在这里声明构造三关的函数
 class danger : public BattleContext{    
-    UnitList mster_;
     UnitList hero_;
+    UnitList mster_;
     int round_;
     std::string target_;
     int cnt_;
     bool soul_; //是否召唤过龙灵
     public:
-    danger(settle mons,settle hero);
+    danger(settle hero,settle mons);
     ~danger();
     void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) override;
     void SpawnEnemyUnit(std::shared_ptr<class Unit> unit) override;
@@ -24,11 +24,11 @@ class danger : public BattleContext{
     int startturn(danger stage); 
 };
 class simple : public BattleContext{
-    UnitList mster_;
     UnitList hero_;
+    UnitList mster_;
     int round_;
     public:
-    simple(settle mons,settle hero);
+    simple(settle hero,settle mons);
     ~simple();
     void SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) override;
     void SpawnEnemyUnit(std::shared_ptr<class Unit> unit) override;

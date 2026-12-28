@@ -28,7 +28,7 @@ namespace abyss {
 //     int startturn(simple stage); 
 // };
 
-danger::danger(settle mons,settle hero) : mster_(mons),hero_(hero),round_(0),soul_(false) {};
+danger::danger(settle hero,settle mons) : hero_(hero),mster_(mons),round_(0),soul_(false) {};
 danger::~danger() = default;
 void danger::SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) {
         mster_.Addskel(id,name,hp,atk);
@@ -123,7 +123,7 @@ int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
 
 //构造关卡时先输入monster再hero
 
-    simple::simple(settle mons,settle hero) : mster_(mons) ,hero_(hero),round_(0){
+    simple::simple(settle hero,settle mons) : hero_(hero),mster_(mons) ,round_(0){
 
     }
     simple::~simple() = default;
@@ -152,8 +152,8 @@ int danger::startturn(danger stage){  //1表示赢，2表示输,3表示继续
         std::cout << unit_id << turns << '\n';
     }
     bool simple::gameover() {
-        std::vector<class Unit*> lst1 = mster_.findalive();
-        std::vector<class Unit*> lst2 = hero_.findalive();
+        std::vector<class Unit*> lst1 = hero_.findalive();
+        std::vector<class Unit*> lst2 = mster_.findalive();
         if(lst1.size() == 0 || lst2.size() == 0)
         {
             return true;
@@ -200,7 +200,7 @@ int runstage1(void)    //0为lose,1为win
     settle hero{{"warrior","shield","cleric"},{"卡尔文","布莱恩","艾琳"},{150,180,130},{24,11,4}},
     monster{{"gob1","gob2","a1","a2","a3"},{"哥布林","哥布林","骷髅弓箭手","骷髅弓箭手","骷髅弓箭手"},{55,55,40,40,40},{16,16,12,12,12}};
     StageMark(1,"区区哥布林……借过一下");
-    simple stage1(monster,hero);
+    simple stage1(hero,monster);
     while(true)//持续为真，让内部决定是否break
     {
         int result = stage1.startturn(stage1);
@@ -219,7 +219,7 @@ int runstage2(void)
     settle hero{{"warrior","shield","cleric"},{"卡尔文","布莱恩","艾琳"},{150,180,130},{24,11,4}},
     monster{{"mage","sg1","sg2"},{"深渊法师","重甲1","重甲2"},{130,75,75},{15,18,18}};
     StageMark(2,"深渊法师？哒哒哒哒哒……");
-    simple stage2(monster,hero);
+    simple stage2(hero,monster);
     while(true)//持续为真，让内部决定是否break
     {
         int result = stage2.startturn(stage2);
