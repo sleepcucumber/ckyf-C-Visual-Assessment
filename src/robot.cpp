@@ -72,6 +72,7 @@ void Cleric::Recover(BattleContext& ctx) //发现bug:血量最少不等于伤势
         max = x;
     }
     int r = 15;
+    if(max->Hp() != max ->MaxHp())
     max->Heal(r);
 }
 

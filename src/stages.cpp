@@ -68,12 +68,13 @@ bool danger::gameover() {
     }
 void danger::cntcut()
 {
-    if(cnt_ != 0)
+    if(cnt_ != 0 && target_ != "None")
     {
         cnt_--;
     }
     else
     {
+        cnt_ = 0;  
         target_ = "None";
     }
 }
@@ -89,7 +90,7 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
             if(hero_.findalive().size() == 0) {return 2;} //保险，吸取mage的s指针的教训
             if(x->Alive() == true && !(x->Id() == target_ && cnt_ > 0))
             {
-                if(x->Id() == "cleric" && target_ != "None")  
+                if(x->Id() == "cleric" && target_ != "None")   //如果龙转阶段之后把石化的目标杀了呢？  在怪物总体结束行动后判定
                 {
                     Petrify("None" , 0);
                 }
@@ -112,6 +113,17 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
         }  
         if((hero_.findalive()).size() == 0)
             {return 2;}
+        int flag = 0; //用于寻找是否有活着的目标；若在下方循环找到，则flag = 1;
+        for(auto x : hero_.findalive())
+        {
+            if(x->Id() == target_ && cnt_ > 0)
+            flag = 1;
+        }
+        if(flag == 0)
+        {
+            target_ = "None";
+            cnt_ = 0;
+        }
         cntcut();
         return 3;
     }

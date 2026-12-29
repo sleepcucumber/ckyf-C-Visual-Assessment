@@ -201,8 +201,8 @@ void Soul::OnTurn(BattleContext& ctx)
     auto aim = ctx.AliveOf(false);
     for(auto x : aim)
     {
-        x->Unit::TakeDamage(20);
-        Attack(id_,x->Id(),20);
+        int hurt = x->Unit::TakeDamage(20);
+        Attack(id_,x->Id(),hurt);     //忘了在最后一次攻击时可能实际上少于攻击值
         if(x->Alive() == false)
         Die(x->Id());
     }
