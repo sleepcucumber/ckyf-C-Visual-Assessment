@@ -201,7 +201,7 @@ void Soul::OnTurn(BattleContext& ctx)
     auto aim = ctx.AliveOf(false);
     for(auto x : aim)
     {
-        x->TakeDamage(20);
+        x->Unit::TakeDamage(20);
         Attack(id_,x->Id(),20);
         if(x->Alive() == false)
         Die(x->Id());
