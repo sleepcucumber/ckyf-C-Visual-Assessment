@@ -12,6 +12,7 @@ class danger : public BattleContext{
     std::string target_;
     int cnt_;
     bool soul_; //是否召唤过龙灵
+    int x_;//是否为召唤龙灵后的首回合
     public:
     danger(settle hero,settle mons);
     ~danger();

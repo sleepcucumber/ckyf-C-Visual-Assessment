@@ -28,7 +28,7 @@ namespace abyss {
 //     int startturn(simple stage); 
 // };
 
-danger::danger(settle hero,settle mons) : hero_(hero),mster_(mons),round_(0),soul_(false) {};
+danger::danger(settle hero,settle mons) : hero_(hero),mster_(mons),round_(0),soul_(false),x_(0) {};
 danger::~danger() = default;
 void danger::SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) {
         mster_.Addskel(id,name,hp,atk);
@@ -90,7 +90,7 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
             if(hero_.findalive().size() == 0) {return 2;} //保险，吸取mage的s指针的教训
             if(x->Alive() == true && !(x->Id() == target_ && cnt_ > 0))
             {
-                if(x->Id() == "cleric" && target_ != "None")   //如果龙转阶段之后把石化的目标杀了呢？  在怪物总体结束行动后判定
+                if(x->Id() == "cleric" && target_ != "None" && cnt_ > 0)   //如果龙转阶段之后把石化的目标杀了呢？  在怪物总体结束行动后判定
                 {
                     Petrify("None" , 0);
                 }
@@ -101,6 +101,7 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
             {
                 auto k = std::make_shared<Soul>("soul","龙灵",90,28);
                 SpawnEnemyUnit(k);
+                x_ = 1;
             }
         }
         if(mster_.findalive().size() == 0)
@@ -108,11 +109,17 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
         for(auto x : mster_.findalive())
         {
             if(mster_.findalive().size() == 0) {return 1;}
+            if(x->Id() == "soul" && x_ == 1)
+            {
+                x = 0;
+                continue;
+            }
             if(x->Alive() == true)
             x->OnTurn(stage);
         }  
         if((hero_.findalive()).size() == 0)
             {return 2;}
+        cntcut();
         int flag = 0; //用于寻找是否有活着的目标；若在下方循环找到，则flag = 1;
         for(auto x : hero_.findalive())
         {
@@ -124,7 +131,6 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
             target_ = "None";
             cnt_ = 0;
         }
-        cntcut();
         return 3;
     }
 //净化时，艾琳负责传入（"None",0）
