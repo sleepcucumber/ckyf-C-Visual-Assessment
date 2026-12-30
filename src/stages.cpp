@@ -28,7 +28,7 @@ namespace abyss {
 //     int startturn(simple stage); 
 // };
 
-danger::danger(settle hero,settle mons) : hero_(hero),mster_(mons),round_(0),soul_(false),x_(0) {};
+danger::danger(settle hero,settle mons) : hero_(hero),mster_(mons),round_(0),soul_(false),x_(0),cnt_(0),target_("None") {};
 danger::~danger() = default;
 void danger::SpawnEnemy(const std::string& id, const std::string& name,int hp, int atk) {
         mster_.Addskel(id,name,hp,atk);
