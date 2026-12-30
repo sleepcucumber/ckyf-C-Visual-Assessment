@@ -111,7 +111,7 @@ int danger::startturn(danger& stage){  //1表示赢，2表示输,3表示继续
             if(mster_.findalive().size() == 0) {return 1;}
             if(x->Id() == "soul" && x_ == 1)
             {
-                x = 0;
+                x_ = 0;
                 continue;
             }
             if(x->Alive() == true)
